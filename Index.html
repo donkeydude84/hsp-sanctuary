@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4A6B5D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HSP Sanctuary" />
+  <title>HSP Sanctuary — Direct Sage Support</title>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --sage: #4A6B5D;
+      --sage-soft: #E3ECE7;
+      --clay: #B57B5A;
+      --ink: #232A27;
+      --ink-muted: #5C6661;
+      --border: #E5E2DA;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px 18px;
+      flex: 1;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .status-pill {
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .card p, .muted {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .section-label {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .topic-option {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-option.selected {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topic-option.selected .radio-circle::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .topic-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-clay {
+      background: var(--clay);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--sage);
+      color: var(--sage);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 4px 8px;
+    }
+
+    /* Reset Screen */
+    .reset-center {
+      align-items: center;
+      text-align: center;
+      padding-top: 24px;
+    }
+
+    .timer-ring {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0;
+      transition: transform 1s ease-in-out;
+    }
+
+    .timer-ring.inhale {
+      transform: scale(1.08);
+    }
+
+    .timer-seconds {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .phase-text {
+      font-size: 16px;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <!-- SCREEN 1: SAGE LINE -->
+    <section id="screen-sage" class="screen active">
+      <div class="header-row">
+        <h1>HSP Sanctuary</h1>
+        <span class="status-pill"><span class="status-dot"></span>Sage Available</span>
+      </div>
+
+      <div class="card">
+        <h2>Real Human Processing. No $200 Therapy Bills.</h2>
+        <p>I'm a 42-year-old HSP who knows what it feels like to carry too much sensory and emotional static. Reach out directly on WhatsApp to talk things through with someone who gets it.</p>
+      </div>
+
+      <div class="section-label">What are you processing right now?</div>
+
+      <div id="topics-list" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="topic-option selected" onclick="selectTopic(this, 'Overstimulated & need to decompress')">
+          <div class="radio-circle"></div>
+          <span class="topic-text">Overstimulated &amp; need to decompress</span>
+        </div>
+        <div class="topic-option" onclick="selectTopic(this, 'Processing a heavy conversation')">
+          <div class="radio-circle"></div>
+          <span class="topic-text">Processing a heavy conversation</span>
+        </div>
+        <div class="topic-option" onclick="selectTopic(this, 'Feeling misunderstood as an HSP')">
+          <div class="radio-circle"></div>
+          <span class="topic-text">Feeling misunderstood as an HSP</span>
+        </div>
+        <div class="topic-option" onclick="selectTopic(this, 'Need a grounded sounding board')">
+          <div class="radio-circle"></div>
+          <span class="topic-text">Need a grounded sounding board</span>
+        </div>
+      </div>
+
+      <button class="btn btn-sage" onclick="openWhatsApp()">Message the Sage on WhatsApp</button>
+
+      <p class="disclaimer">Peer-to-peer HSP perspective &amp; grounding support. Not licensed psychotherapy or emergency medical care.</p>
+    </section>
+
+    <!-- SCREEN 2: SENSORY RESET -->
+    <section id="screen-reset" class="screen reset-center">
+      <h1>Sensory Decompression</h1>
+      <p class="muted">Drop the external noise before you respond to the world.</p>
+
+      <div id="timer-ring" class="timer-ring">
+        <span id="timer-display" class="timer-seconds">60s</span>
+      </div>
+
+      <div id="phase-text" class="phase-text">Tap Start for a 60-Second Nervous System Reset</div>
+
+      <button id="timer-btn" class="btn btn-sage" onclick="toggleTimer()">Start 60-Second Reset</button>
+    </section>
+
+    <!-- SCREEN 3: RECIPROCITY -->
+    <section id="screen-support" class="screen">
+      <h1>Reciprocity &amp; Support</h1>
+      <p class="muted">No subscriptions, no hidden paywalls. If our conversation helped you find clarity, contribute what feels fair—or sponsor a session for another HSP who is struggling financially.</p>
+
+      <div class="card">
+        <h2>Coffee &amp; Grounding Tip ($10)</h2>
+        <p>A simple thank-you after a quick WhatsApp check-in.</p>
+        <button class="btn btn-sage" onclick="openPayPal('10')">Send $10 via PayPal</button>
+      </div>
+
+      <div class="card">
+        <h2>Dedicated Processing Session ($25)</h2>
+        <p>Supports a focused 30-minute voice/text deep dive on WhatsApp—a fraction of traditional therapy rates.</p>
+        <button class="btn btn-sage" onclick="openPayPal('25')">Contribute $25 via PayPal</button>
+      </div>
+
+      <div class="card">
+        <h2>Sponsor a Fellow HSP ($40)</h2>
+        <p>Covers your session plus pays forward a free processing session into the community pool for someone who is broke.</p>
+        <button class="btn btn-clay" onclick="openPayPal('40')">Pay It Forward ($40)</button>
+      </div>
+
+      <button class="btn btn-outline" onclick="openPayPal('')">Choose Custom Amount on PayPal</button>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('sage', this)">
+      <span class="nav-icon">&#128172;</span>
+      <span>Sage Line</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('reset', this)">
+      <span class="nav-icon">&#127793;</span>
+      <span>Sensory Reset</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('support', this)">
+      <span class="nav-icon">&#129309;</span>
+      <span>Pay It Forward</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // EDIT THESE TWO LINES WITH YOUR REAL DETAILS WHEN READY
+    // =========================================================================
+    const SAGE_WHATSAPP_NUMBER = "15551234567"; // Country code + number, digits only
+    const SAGE_PAYPAL_BASE_URL = "https://www.paypal.com/paypalme/YourPayPalUsername";
+    // =========================================================================
+
+    let selectedTopic = "Overstimulated & need to decompress";
+    let timerInterval = null;
+    let secondsLeft = 60;
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("screen-" + tabName).classList.add("active");
+      btnEl.classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function selectTopic(el, topic) {
+      document.querySelectorAll(".topic-option").forEach(opt => opt.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedTopic = topic;
+    }
+
+    function openWhatsApp() {
+      const msg = `Hey, I'm reaching out from the HSP Sanctuary app. Right now I'm dealing with: ${selectedTopic}. Do you have a few minutes to help me process?`;
+      const url = `https://wa.me/${SAGE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function openPayPal(amount) {
+      const url = amount ? `${SAGE_PAYPAL_BASE_URL}/${amount}` : SAGE_PAYPAL_BASE_URL;
+      window.open(url, "_blank");
+    }
+
+    function toggleTimer() {
+      const display = document.getElementById("timer-display");
+      const phase = document.getElementById("phase-text");
+      const btn = document.getElementById("timer-btn");
+      const ring = document.getElementById("timer-ring");
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        secondsLeft = 60;
+        display.textContent = "60s";
+        phase.textContent = "Paused. Tap Start whenever you're ready.";
+        btn.textContent = "Start 60-Second Reset";
+        ring.classList.remove("inhale");
+        return;
+      }
+
+      btn.textContent = "Reset Timer";
+      updateBreathText(secondsLeft, phase, ring);
+
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        display.textContent = secondsLeft + "s";
+
+        if (secondsLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          secondsLeft = 60;
+          display.textContent = "60s";
+          phase.textContent = "Reset complete. Notice your shoulders dropping.";
+          btn.textContent = "Start 60-Second Reset";
+          ring.classList.remove("inhale");
+        } else {
+          updateBreathText(secondsLeft, phase, ring);
+        }
+      }, 1000);
+    }
+
+    function updateBreathText(sec, phaseEl, ringEl) {
+      const cycle = (60 - sec) % 10;
+      if (cycle < 4) {
+        phaseEl.textContent = "Inhale slowly through your nose... (4s)";
+        ringEl.classList.add("inhale");
+      } else if (cycle < 6) {
+        phaseEl.textContent = "Hold gently... (2s)";
+      } else {
+        phaseEl.textContent = "Exhale longer than you inhaled... (4s)";
+        ringEl.classList.remove("inhale");
+      }
+    }
+  </script>
+</body>
+</html>

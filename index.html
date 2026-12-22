@@ -3,6 +3,1191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSP Sanctuary — Iron Sage</title>
+  <meta
+    name="description"
+    content="Four Cylinders. Forward Motion. A grounded 4-cylinder processing engine, daily transmissions, and direct line for HSPs &amp; Pattern Recognition Warriors, held by Iron Sage."
+  />
+  <meta name="theme-color" content="#0b0d0f" />
+  <link rel="canonical" href="https://donkeydude84.github.io/hsp-sanctuary/" />
+
+  <!-- Open Graph / Social Link Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HSP Sanctuary — Four Cylinders. Forward Motion." />
+  <meta
+    property="og:description"
+    content="Built for the 15% wired with high-output sensitivity. Interactive 4-Cylinder Processing Engine (1–3–4–2), daily transmissions, and direct active listening with Iron Sage."
+  />
+  <meta property="og:url" content="https://donkeydude84.github.io/hsp-sanctuary/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HSP Sanctuary — Iron Sage" />
+  <meta
+    name="twitter:description"
+    content="Four Cylinders. Forward Motion. High-output sensitivity tuned for real traction."
+  />
+
+  <!-- Lightweight inline SVG favicon (zero extra network request) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23c9a86a' stroke-width='4'/%3E%3Cpath d='M32 10a11 11 0 0 1 0 22 11 11 0 0 0 0 22 22 22 0 0 0 0-44z' fill='%23c9a86a'/%3E%3Ccircle cx='32' cy='21' r='3.5' fill='%230b0d0f'/%3E%3Ccircle cx='32' cy='43' r='3.5' fill='%23c9a86a'/%3E%3C/svg%3E"
+  />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d0f;
+      --surface: #13171b;
+      --surface-2: #1a2026;
+      --text: #eceff2;
+      --muted: #939ea8;
+      --accent: #c9a86a;
+      --accent-soft: rgba(201, 168, 106, 0.14);
+      --edge: #7fa8a0;
+      --cash: #00d632;
+      --cash-dark: #07190b;
+      --border: rgba(236, 239, 242, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :is(button, a, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .symbols {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .symbols svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 62ch;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: 1.14rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Daily Quote Box */
+    .quote-card {
+      background: linear-gradient(145deg, #161b20, #111519);
+      border-left: 3px solid var(--accent);
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .quote-text {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      min-height: 2.8em;
+    }
+
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* 4-Cylinder Engine Block */
+    .engine-spec {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #0f1317;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .engine-spec strong {
+      color: var(--edge);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cylinders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .cylinder {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .cylinder:hover,
+    .cylinder.active {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .cylinder.active {
+      background: linear-gradient(160deg, rgba(201, 168, 106, 0.1), var(--surface-2));
+    }
+
+    .cyl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .cyl-badge {
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+
+    .cyl-stroke {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--edge);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .cyl-desc {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .processor-panel {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0f1317;
+      border: 1px solid var(--border);
+    }
+
+    .processor-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--edge);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .processor-prompt {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Balance Strip */
+    .balance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .balance-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .balance-item strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+
+    .balance-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .balance-item span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Option 1 / 2 / 3 Support & Services */
+    .option-block {
+      background: #0f1317;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .option-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--edge);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .offer-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .offer-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .perks {
+      list-style: disc;
+      padding-left: 18px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .perks li {
+      margin-bottom: 4px;
+    }
+
+    .plan-toggle {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .plan-btn {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color 0.15s ease;
+    }
+
+    .plan-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .plan-btn small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    /* Buttons & Actions */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-sm {
+      font-size: 0.84rem;
+      padding: 8px 14px;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d0f;
+    }
+
+    .btn-cash {
+      background: var(--cash);
+      color: var(--cash-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--edge);
+      margin-top: 8px;
+      min-height: 1.3em;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cylinder,
+      .btn,
+      .plan-btn {
+        transition: none;
+      }
+
+      .cylinder:hover,
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top-bar">
+        <span class="tag">HSP Sanctuary · The 15%</span>
+        <span class="symbols" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9" fill="currentColor" stroke="none"></path>
+            <circle cx="12" cy="7.5" r="1.4" fill="var(--bg)" stroke="none"></circle>
+            <circle cx="12" cy="16.5" r="1.4" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 7h14"></path>
+            <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"></path>
+            <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"></path>
+            <path d="M8 21h8"></path>
+          </svg>
+        </span>
+      </div>
+      <h1>Four Cylinders. Forward Motion.</h1>
+      <p class="sub">
+        Built for the 15% wired with high-output sensitivity—no kindergarten softness, no alpha-grifter posturing, and no prepackaged spiritual fairy tales. Held by <strong>Iron Sage</strong>.
+      </p>
+    </header>
+
+    <main>
+      <!-- Daily Original Transmission -->
+      <section aria-labelledby="transmissionHeading">
+        <div class="section-head">
+          <h2 id="transmissionHeading">Daily Transmission</h2>
+          <span class="kicker" id="quoteDate">Daily Signal</span>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text" id="quoteText" aria-live="polite">
+            “Sensitivity isn't fragility; it's a high-compression engine in a world built for lawnmowers. Tune it instead of letting it knock.”
+          </p>
+          <div class="quote-meta">
+            <span>— Iron Sage</span>
+            <button class="btn btn-secondary btn-sm" type="button" id="nextQuoteBtn">
+              Another Line
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Cylinder Growth Engine -->
+      <section aria-labelledby="engineHeading">
+        <div class="section-head">
+          <h2 id="engineHeading">The Endgame: 4-Cylinder Processing Engine</h2>
+          <span class="kicker">Firing Order: 1 – 3 – 4 – 2</span>
+        </div>
+        <p>
+          Run on one cylinder and you misfire, flood, or stall out. Real growth happens when all four cylinders fire in sequence—taking raw intake, compressing it into truth, igniting purpose, and exhausting the dead weight into motion.
+        </p>
+
+        <div class="engine-spec">
+          <span><strong>Intake:</strong> Emotional</span>
+          <span><strong>Compression:</strong> Mental</span>
+          <span><strong>Combustion:</strong> Spiritual</span>
+          <span><strong>Exhaust / Drive:</strong> Physical</span>
+        </div>
+
+        <div class="cylinders" role="tablist" aria-label="Select a cylinder to process">
+          <button
+            class="cylinder active"
+            type="button"
+            role="tab"
+            id="tab-emotional"
+            aria-selected="true"
+            aria-controls="processorPanel"
+            data-cylinder="emotional"
+          >
+            <span class="cyl-head">Cylinder 1 · Emotional <span class="cyl-badge">INTAKE</span></span>
+            <span class="cyl-stroke">Draw the Raw Charge In</span>
+            <span class="cyl-desc">Let the full voltage enter the chamber without flooding the engine or shutting the valve.</span>
+          </button>
+
+          <button
+            class="cylinder"
+            type="button"
+            role="tab"
+            id="tab-mental"
+            aria-selected="false"
+            aria-controls="processorPanel"
+            data-cylinder="mental"
+          >
+            <span class="cyl-head">Cylinder 2 · Mental <span class="cyl-badge">COMPRESSION</span></span>
+            <span class="cyl-stroke">Pressurize Into Clarity</span>
+            <span class="cyl-desc">Strip the noise, separate hard facts from static, and bring the signal to clean pressure.</span>
+          </button>
+
+          <button
+            class="cylinder"
+            type="button"
+            role="tab"
+            id="tab-spiritual"
+            aria-selected="false"
+            aria-controls="processorPanel"
+            data-cylinder="spiritual"
+          >
+            <span class="cyl-head">Cylinder 3 · Spiritual <span class="cyl-badge">COMBUSTION</span></span>
+            <span class="cyl-stroke">Spark Without Delusion</span>
+            <span class="cyl-desc">Hold the void and the sacred in the same chamber—real ignition without sold-out New Age smoke.</span>
+          </button>
+
+          <button
+            class="cylinder"
+            type="button"
+            role="tab"
+            id="tab-physical"
+            aria-selected="false"
+            aria-controls="processorPanel"
+            data-cylinder="physical"
+          >
+            <span class="cyl-head">Cylinder 4 · Physical <span class="cyl-badge">POWER &amp; EXHAUST</span></span>
+            <span class="cyl-stroke">Clear the Pipe &amp; Drive</span>
+            <span class="cyl-desc">Convert the burn into breath, posture, released tension, and forward traction on the road.</span>
+          </button>
+        </div>
+
+        <div
+          class="processor-panel"
+          id="processorPanel"
+          role="tabpanel"
+          aria-labelledby="tab-emotional"
+        >
+          <div class="processor-label" id="cylLabel">Cylinder 1 · Emotional (Intake)</div>
+          <div class="processor-prompt" id="cylPrompt">
+            What raw emotion is sitting in the intake right now that you have been trying to out-think instead of letting into the chamber?
+          </div>
+          <label class="sr-only" for="processInput">Cylinder processing log</label>
+          <textarea
+            id="processInput"
+            aria-labelledby="cylLabel cylPrompt"
+            placeholder="Log the misfire or the pressure. Auto-saved locally on your device, or send it directly to Iron Sage on WhatsApp..."
+          ></textarea>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" id="saveNoteBtn">Save on Device</button>
+            <a
+              class="btn btn-primary"
+              id="sendWhatsAppLink"
+              href="https://wa.me/13215226410"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Send to Iron Sage on WhatsApp
+            </a>
+            <button class="btn btn-secondary" type="button" id="clearNoteBtn">Clear</button>
+          </div>
+          <div class="status-note" id="statusNote" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Yin Yang & Scales -->
+      <section aria-labelledby="tuningHeading">
+        <div class="section-head">
+          <h2 id="tuningHeading">The Tuning</h2>
+          <span class="kicker">Yin-Yang &amp; The Scales</span>
+        </div>
+        <div class="balance-grid">
+          <div class="balance-item">
+            <strong>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9" fill="currentColor" stroke="none"></path>
+              </svg>
+              Rich &amp; Lean in Balance
+            </strong>
+            <span>Nihilism cuts the excess fuel; spirit provides the spark. Both stay in the mix so the engine runs clean instead of seizing.</span>
+          </div>
+          <div class="balance-item">
+            <strong>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M5 7h14M8 21h8"></path>
+              </svg>
+              Reciprocity &amp; Torque
+            </strong>
+            <span>No guru pedestals, no false promises. Equal weight for equal honesty—whether you are diagnosing a knock or building momentum.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Equal Scales: Option 1 / 2 / 3 -->
+      <section aria-labelledby="supportHeading">
+        <div class="section-head">
+          <h2 id="supportHeading">Equal Scales · 3 Ways to Connect</h2>
+          <span class="kicker">Direct Line · No Middlemen</span>
+        </div>
+        <p>
+          If the framework locks your signal in place, pick whichever lane fits where you are right now.
+        </p>
+
+        <!-- Option 1: Donations -->
+        <div class="option-block">
+          <span class="option-tag">Option 1 · Donations</span>
+          <h3>Balance the Scales (Pay What It’s Worth)</h3>
+          <p>Direct zero-friction reciprocity via Cash App Business or PayPal.</p>
+          <div class="actions">
+            <a
+              class="btn btn-cash"
+              href="https://cash.app/$joshuascherdell1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cash App · $joshuascherdell1
+            </a>
+            <button class="btn btn-secondary btn-sm" type="button" id="copyCashTagBtn">
+              Copy $joshuascherdell1
+            </button>
+            <a
+              class="btn btn-secondary"
+              href="https://www.paypal.me/jdell84"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              PayPal · paypal.me/jdell84
+            </a>
+          </div>
+          <div class="status-note" id="copyStatus" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Option 2: Active Listening & Quality Feedback -->
+        <div class="option-block">
+          <span class="option-tag">Option 2 · Quality Feedback &amp; Active Listening</span>
+          <h3>1-on-1 Sessions With Iron Sage</h3>
+          <div class="offer-list">
+            <article class="offer-card">
+              <div class="offer-top">
+                <h3>45-Min Active Listening &amp; Signal Read</h3>
+                <span class="price">$75</span>
+              </div>
+              <p>30 min uninterrupted active listening plus a clear 1–3–4–2 pattern read and 2 grounded moves for the next 7 days.</p>
+              <div class="actions">
+                <a class="btn btn-cash btn-sm" href="https://cash.app/$joshuascherdell1/75" target="_blank" rel="noopener noreferrer">Pay Cash App</a>
+                <a class="btn btn-secondary btn-sm" href="https://www.paypal.me/jdell84/75" target="_blank" rel="noopener noreferrer">Pay PayPal</a>
+                <a class="btn btn-primary btn-sm" href="https://wa.me/13215226410?text=Hi%20Iron%20Sage%2C%20I%27d%20like%20to%20book%20the%2045-Min%20Active%20Listening%20%26%20Signal%20Read%20(%2475)." target="_blank" rel="noopener noreferrer">Book via WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="offer-card">
+              <div class="offer-top">
+                <h3>90-Min Deep Feedback &amp; Engine Teardown</h3>
+                <span class="price">$140</span>
+              </div>
+              <p>Root-pattern mapping across all 4 cylinders, written 7-day calibration plan, and a 7-day WhatsApp voice check-in.</p>
+              <div class="actions">
+                <a class="btn btn-cash btn-sm" href="https://cash.app/$joshuascherdell1/140" target="_blank" rel="noopener noreferrer">Pay Cash App</a>
+                <a class="btn btn-secondary btn-sm" href="https://www.paypal.me/jdell84/140" target="_blank" rel="noopener noreferrer">Pay PayPal</a>
+                <a class="btn btn-primary btn-sm" href="https://wa.me/13215226410?text=Hi%20Iron%20Sage%2C%20I%27d%20like%20to%20book%20the%2090-Min%20Deep%20Feedback%20%26%20Engine%20Teardown%20(%24140)." target="_blank" rel="noopener noreferrer">Book via WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="offer-card">
+              <div class="offer-top">
+                <h3>Monthly Active Listening &amp; Async Feedback</h3>
+                <span class="price">$240 / mo</span>
+              </div>
+              <p>Two 45-min calls monthly plus priority Mon–Fri WhatsApp voice &amp; written feedback for the 4–6 week shift.</p>
+              <div class="actions">
+                <a class="btn btn-cash btn-sm" href="https://cash.app/$joshuascherdell1/240" target="_blank" rel="noopener noreferrer">Pay Cash App</a>
+                <a class="btn btn-secondary btn-sm" href="https://www.paypal.me/jdell84/240" target="_blank" rel="noopener noreferrer">Pay PayPal</a>
+                <a class="btn btn-primary btn-sm" href="https://wa.me/13215226410?text=Hi%20Iron%20Sage%2C%20I%27d%20like%20to%20apply%20for%20Monthly%20Active%20Listening%20%26%20Async%20Feedback%20(%24240%2Fmo)." target="_blank" rel="noopener noreferrer">Apply via WhatsApp</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Option 3: Subscriptions -->
+        <div class="option-block">
+          <span class="option-tag">Option 3 · Subscriptions</span>
+          <h3>Sanctuary Pro Membership</h3>
+          <div class="plan-toggle" role="group" aria-label="Choose Sanctuary Pro billing cycle">
+            <button
+              type="button"
+              class="plan-btn active"
+              data-plan="monthly"
+              aria-pressed="true"
+            >
+              <strong>Monthly · $15 / mo</strong>
+              <small>Cancel anytime</small>
+            </button>
+            <button
+              type="button"
+              class="plan-btn"
+              data-plan="annual"
+              aria-pressed="false"
+            >
+              <strong>Annual · $150 / yr</strong>
+              <small>Best value · Save 2 months</small>
+            </button>
+          </div>
+          <ul class="perks">
+            <li>Extended Iron Sage Music &amp; 2–5–6–1 Prog Stem Vault + Audio Protocols</li>
+            <li>Full 30-Day &amp; 42-Day High-Compression Consistency Tracks</li>
+            <li>Encrypted Cross-Device Logbook Backup &amp; PDF/Markdown Export</li>
+            <li>Deep Monthly Pattern Briefings &amp; Priority PRW Community Access</li>
+          </ul>
+          <div class="actions">
+            <a
+              class="btn btn-cash"
+              id="proCashLink"
+              href="https://cash.app/$joshuascherdell1/15"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Subscribe · Cash App ($15)
+            </a>
+            <a
+              class="btn btn-secondary"
+              id="proPaypalLink"
+              href="https://www.paypal.me/jdell84/15"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Subscribe · PayPal ($15)
+            </a>
+            <a
+              class="btn btn-primary"
+              id="proWaLink"
+              href="https://wa.me/13215226410?text=Hi%20Iron%20Sage%2C%20I%27d%20like%20to%20activate%20Sanctuary%20Pro%20Monthly%20(%2415%2Fmo)."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Activate via WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direct Reach -->
+      <section aria-labelledby="directHeading">
+        <div class="section-head">
+          <h2 id="directHeading">Direct Line</h2>
+          <span class="kicker">321-522-6410</span>
+        </div>
+        <p>
+          When a cylinder is knocking and you want a real conversation to clear the line—call, text, or message Iron Sage directly on WhatsApp.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/13215226410" target="_blank" rel="noopener noreferrer">
+            WhatsApp Iron Sage
+          </a>
+          <a class="btn btn-secondary" href="tel:+13215226410">
+            Call 321-522-6410
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      HSP Sanctuary · Iron Sage ·
+      <a href="https://cash.app/$joshuascherdell1" target="_blank" rel="noopener noreferrer">$joshuascherdell1</a> ·
+      <a href="https://www.paypal.me/jdell84" target="_blank" rel="noopener noreferrer">paypal.me/jdell84</a> ·
+      <a href="tel:+13215226410">321-522-6410</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_PREFIX = "hsp_sanctuary_";
+      const WA_BASE = "https://wa.me/13215226410";
+      const CASH_TAG = "$joshuascherdell1";
+
+      const quotes = [
+        "Sensitivity isn't fragility; it's a high-compression engine in a world built for lawnmowers. Tune it instead of letting it knock.",
+        "Run pure nihilism and you starve the spark; run pure New Age smoke and you flood the block. Keep dark and light in clean ratio.",
+        "Spiritual bypassing is just trying to drive with a clogged exhaust. Clear the grief in your chest before you talk about higher gears.",
+        "Loud men sell rusty frames with loud mufflers. Real horsepower doesn't need to rev in a parking lot to prove it moves.",
+        "Your body holds every backfire your mind tries to ignore. Breathe, drop your shoulders, and let the exhaust clear.",
+        "Growth isn't hovering above the asphalt—it's firing all four cylinders in time and putting real torque to the ground.",
+        "When the void stares back, don't blink and don't buy a fairy tale. Check your timing and keep moving."
+      ];
+
+      const cylinderData = {
+        emotional: {
+          label: "Cylinder 1 · Emotional (Intake)",
+          prompt: "What raw emotion is sitting in the intake right now that you have been trying to out-think instead of letting into the chamber?"
+        },
+        mental: {
+          label: "Cylinder 2 · Mental (Compression)",
+          prompt: "Strip away the static: what are the hard facts under pressure right now, and what false story is causing the knock?"
+        },
+        spiritual: {
+          label: "Cylinder 3 · Spiritual (Combustion)",
+          prompt: "Where are you caught between cold cynicism and needing real spark—and what still ignites cleanly without delusion?"
+        },
+        physical: {
+          label: "Cylinder 4 · Physical (Power & Exhaust)",
+          prompt: "Where is unspent pressure locked in your body (jaw, chest, gut, shoulders), and what physical move clears the pipe today?"
+        }
+      };
+
+      const proPlans = {
+        monthly: {
+          amount: "15",
+          label: "$15",
+          waText: "Hi Iron Sage, I'd like to activate Sanctuary Pro Monthly ($15/mo)."
+        },
+        annual: {
+          amount: "150",
+          label: "$150",
+          waText: "Hi Iron Sage, I'd like to activate Sanctuary Pro Annual ($150/yr)."
+        }
+      };
+
+      // Cache DOM references once
+      const el = {
+        quoteText: document.getElementById("quoteText"),
+        quoteDate: document.getElementById("quoteDate"),
+        nextQuoteBtn: document.getElementById("nextQuoteBtn"),
+        tabList: document.querySelector(".cylinders"),
+        tabs: Array.from(document.querySelectorAll(".cylinder")),
+        panel: document.getElementById("processorPanel"),
+        cylLabel: document.getElementById("cylLabel"),
+        cylPrompt: document.getElementById("cylPrompt"),
+        input: document.getElementById("processInput"),
+        saveBtn: document.getElementById("saveNoteBtn"),
+        clearBtn: document.getElementById("clearNoteBtn"),
+        waLink: document.getElementById("sendWhatsAppLink"),
+        status: document.getElementById("statusNote"),
+        copyCashBtn: document.getElementById("copyCashTagBtn"),
+        copyStatus: document.getElementById("copyStatus"),
+        planButtons: Array.from(document.querySelectorAll(".plan-btn")),
+        proCashLink: document.getElementById("proCashLink"),
+        proPaypalLink: document.getElementById("proPaypalLink"),
+        proWaLink: document.getElementById("proWaLink")
+      };
+
+      // Safe localStorage wrappers
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(STORAGE_PREFIX + key) || "";
+        } catch {
+          return "";
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          if (value) {
+            window.localStorage.setItem(STORAGE_PREFIX + key, value);
+          } else {
+            window.localStorage.removeItem(STORAGE_PREFIX + key);
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      // Local-midnight day index so quotes roll over at user's midnight
+      const now = new Date();
+      const localDayIndex = Math.floor(
+        (now.getTime() - now.getTimezoneOffset() * 60000) / 86400000
+      );
+      let quoteIdx = ((localDayIndex % quotes.length) + quotes.length) % quotes.length;
+      el.quoteDate.textContent = now.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      function renderQuote() {
+        el.quoteText.textContent = "“" + quotes[quoteIdx] + "”";
+      }
+
+      el.nextQuoteBtn.addEventListener("click", () => {
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        renderQuote();
+      });
+
+      // Cylinder state & auto-draft saving
+      let currentCylinder = "emotional";
+      let activeTabEl = el.tabs[0];
+      let saveTimer = null;
+
+      function updateWhatsAppHref() {
+        const val = el.input.value.trim().slice(0, 1200);
+        const prefix = "[" + cylinderData[currentCylinder].label + "] ";
+        const text = val ? prefix + val : prefix + "Reaching out to tune this cylinder.";
+        el.waLink.href = WA_BASE + "?text=" + encodeURIComponent(text);
+      }
+
+      function persistCurrent(showMessage) {
+        const val = el.input.value.trim();
+        const ok = writeStorage(currentCylinder, val);
+        if (showMessage) {
+          if (!ok) {
+            el.status.textContent = "Browser storage is unavailable—copy or send via WhatsApp to keep this log.";
+          } else {
+            el.status.textContent = val ? "Saved locally on this browser." : "Cleared saved log.";
+          }
+        }
+      }
+
+      function selectCylinder(key, tabEl, focusTab) {
+        if (!cylinderData[key] || !tabEl) return;
+        if (key !== currentCylinder) {
+          // Auto-save unsaved edits before switching cylinders
+          clearTimeout(saveTimer);
+          persistCurrent(false);
+        }
+
+        currentCylinder = key;
+        if (activeTabEl) {
+          activeTabEl.classList.remove("active");
+          activeTabEl.setAttribute("aria-selected", "false");
+        }
+        tabEl.classList.add("active");
+        tabEl.setAttribute("aria-selected", "true");
+        activeTabEl = tabEl;
+
+        el.panel.setAttribute("aria-labelledby", tabEl.id);
+        el.cylLabel.textContent = cylinderData[key].label;
+        el.cylPrompt.textContent = cylinderData[key].prompt;
+
+        const saved = readStorage(key);
+        el.input.value = saved;
+        el.status.textContent = saved ? "Loaded your saved log for this cylinder." : "";
+        updateWhatsAppHref();
+        if (focusTab) tabEl.focus();
+      }
+
+      // Event delegation for click + keyboard tab navigation
+      el.tabList.addEventListener("click", (event) => {
+        const tab = event.target.closest(".cylinder");
+        if (tab) selectCylinder(tab.dataset.cylinder, tab, false);
+      });
+
+      el.tabList.addEventListener("keydown", (event) => {
+        const currentIndex = el.tabs.indexOf(document.activeElement);
+        if (currentIndex === -1) return;
+        let nextIndex = -1;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          nextIndex = (currentIndex + 1) % el.tabs.length;
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          nextIndex = (currentIndex - 1 + el.tabs.length) % el.tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = el.tabs.length - 1;
+        }
+        if (nextIndex !== -1) {
+          event.preventDefault();
+          const targetTab = el.tabs[nextIndex];
+          selectCylinder(targetTab.dataset.cylinder, targetTab, true);
+        }
+      });
+
+      el.input.addEventListener("input", () => {
+        updateWhatsAppHref();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => persistCurrent(false), 300);
+      });
+
+      el.saveBtn.addEventListener("click", () => {
+        clearTimeout(saveTimer);
+        persistCurrent(true);
+      });
+
+      el.clearBtn.addEventListener("click", () => {
+        clearTimeout(saveTimer);
+        el.input.value = "";
+        writeStorage(currentCylinder, "");
+        el.status.textContent = "Cleared.";
+        updateWhatsAppHref();
+      });
+
+      // Copy Cash App tag with fallback
+      el.copyCashBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(CASH_TAG);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = CASH_TAG;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          el.copyStatus.textContent = "Copied " + CASH_TAG + " to clipboard.";
+        } catch {
+          el.copyStatus.textContent = "Cash App tag: " + CASH_TAG;
+        }
+      });
+
+      // Option 3 billing toggle
+      el.planButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plan = proPlans[btn.dataset.plan];
+          if (!plan) return;
+          el.planButtons.forEach((b) => {
+            const selected = b === btn;
+            b.classList.toggle("active", selected);
+            b.setAttribute("aria-pressed", String(selected));
+          });
+          el.proCashLink.href = "https://cash.app/$joshuascherdell1/" + plan.amount;
+          el.proCashLink.textContent = "Subscribe · Cash App (" + plan.label + ")";
+          el.proPaypalLink.href = "https://www.paypal.me/jdell84/" + plan.amount;
+          el.proPaypalLink.textContent = "Subscribe · PayPal (" + plan.label + ")";
+          el.proWaLink.href = WA_BASE + "?text=" + encodeURIComponent(plan.waText);
+        });
+      });
+
+      // Hydrate initial state
+      renderQuote();
+      const initialSaved = readStorage("emotional");
+      if (initialSaved) {
+        el.input.value = initialSaved;
+      }
+      updateWhatsAppHref();
+    })();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HSP Sanctuary — Siege</title>
   <style>
     :root {
